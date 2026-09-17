@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Donate from "./pages/Donate";
 import Home from "./pages/Home";
-import Contact from "./pages/Contact";
+import Contact from "./pages/Contact_original";
 import Team from "./pages/Team";
 import Posts from "./pages/Posts";
 import SinglePost from "./pages/SinglePost";

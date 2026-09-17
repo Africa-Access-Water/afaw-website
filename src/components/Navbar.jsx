@@ -171,9 +171,9 @@ const Navbar = () => {
             <Link to="/blogs" className={`nav-item ${isActive("/posts")}`}>
               Blog
             </Link>
-            <Link to="/contact" className={`nav-item ${isActive("/contact")}`}>
-              Get Involved
-            </Link>
+            {/* <Link to="/contact" className={`nav-item ${isActive("/contact")}`}> */}
+              {/* Get Involved */}
+            {/* </Link> */}
           </div>
           <div className="d-none d-lg-flex ms-2 align-items-center gap-3">
         
