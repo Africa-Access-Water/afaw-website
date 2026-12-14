@@ -32,7 +32,7 @@ jobs:
         run: |
           echo "Fetching projects data from API..."
           
-          response=$(curl -s -w "%{http_code}" -o projectsData.json --max-time 30 https://afaw-beta-api.onrender.com/api/projects)
+          response=$(curl -s -w "%{http_code}" -o projectsData.json --max-time 30 https://api.africaaccesswater.org/api/projects)
           http_code="${response: -3}"
           
           if [ "$http_code" != "200" ]; then
@@ -95,7 +95,7 @@ jobs:
             
             **Changes:**
             - Updated project information
-            - Data fetched from: https://afaw-beta-api.onrender.com/api/projects
+            - Data fetched from: https://api.africaaccesswater.org/api/projects
             - Projects count: ${{ steps.fetch-data.outputs.data_count }}
             
             **Generated:** ${{ github.event_name == 'workflow_dispatch' && 'Manual trigger' || 'Scheduled update' }}
