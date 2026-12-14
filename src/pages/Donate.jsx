@@ -163,24 +163,25 @@ const Donate = () => {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  setIsSubmitting(true);
-  const formData = new FormData(e.target);
-  const data = Object.fromEntries(formData);
+    e.preventDefault();
+    setIsSubmitting(true);
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
 
-  try {
-    // Determine the correct amount to send to Stripe
-    let amountToSend = showCustom ? Number(customAmount) : Number(selectedAmount);
+    try {
+      // Determine the correct amount to send to Stripe
+      let amountToSend = showCustom ? Number(customAmount) : Number(selectedAmount);
 
-    // Apply scaling for currencies that need it
-    if (scaledCurrencies.has(currency)) {
-      amountToSend = Math.round(amountToSend * (currencyConversionRates[currency] || 1));
-    }
+      // Apply scaling ONLY for preset amounts (when showCustom is false)
+      // for currencies that need it. Custom amounts are entered in local currency.
+      if (!showCustom && scaledCurrencies.has(currency)) {
+        amountToSend = Math.round(amountToSend * (currencyConversionRates[currency] || 1));
+      }
 
-    const endpoint =
-      data.donation_type === "recurring"
-        ? `${API_BASE}/api/donations/subscribe`
-        : `${API_BASE}/api/donations/donate`;
+      const endpoint =
+        data.donation_type === "recurring"
+          ? `${API_BASE}/api/donations/subscribe`
+          : `${API_BASE}/api/donations/donate`;
 
     const res = await fetch(endpoint, {
       method: "POST",
