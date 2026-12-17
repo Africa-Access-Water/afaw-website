@@ -13,6 +13,7 @@ const Donate = () => {
   const [projects, setProjects] = useState([]);
   const [selectedProjectId, setSelectedProjectId] = useState("1");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showClosedNotice, setShowClosedNotice] = useState(false);
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const [selectedAmount, setSelectedAmount] = useState(null);
   const [customAmount, setCustomAmount] = useState("");
@@ -114,7 +115,13 @@ const Donate = () => {
 
         if (hasProject) {
           setSelectedProjectId(String(projectIdFromSlug));
-        } else if (!projectSlug) {
+          // Keep the notice on General Donation (#1): that is where a closed project's link lands
+          if (projectIdFromSlug !== 1) setShowClosedNotice(false);
+        } else if (projectSlug) {
+          // The link is for a project that no longer takes donations: use General Donation and say so
+          setSelectedProjectId("1");
+          setShowClosedNotice(true);
+        } else {
           const defaultProjectId = "1";
           const hasDefault = data.some((proj) => String(proj.id) === defaultProjectId);
           if (hasDefault) setSelectedProjectId(defaultProjectId);
@@ -144,7 +151,7 @@ const Donate = () => {
   }, [selectedProject, projectSlug, navigate]);
 
   // Handlers
-  const handleProjectChange = (e) => setSelectedProjectId(e.target.value);
+  const handleProjectChange = (e) => { setSelectedProjectId(e.target.value); setShowClosedNotice(false); };
   const handleAmountClick = (amount) => { setSelectedAmount(amount); setShowCustom(false); };
   const handleCustomAmountClick = () => { setShowCustom(true); setSelectedAmount(null); };
   const handlePrevMedia = () => {
@@ -228,6 +235,12 @@ const Donate = () => {
 
         <div className="container-fluid donate mb-5 py-5" style={{ backgroundImage: `url('/img-optimized/pipe.jpg')`, backgroundAttachment: "fixed", backgroundSize: "cover" }}>
           <div className="container py-5">
+            {showClosedNotice && (
+              <div className="alert alert-warning shadow-sm mb-4" role="status">
+                <strong>The project in this link is not accepting donations right now.</strong>{" "}
+                Your gift will go to General Donation, or you can choose another project below.
+              </div>
+            )}
             <div className="row g-5 align-items-start">
               {/* Left Side */}
               <div className="col-lg-6 h-100 bg-white p-5 rounded shadow-sm">
